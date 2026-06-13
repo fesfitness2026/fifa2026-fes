@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Тоглогч бүрийн таамаг. Бүгд унших боломжтой (тэргүүлэгчдийн самбарт),
+    // зөвхөн өөрийнхөө баримтыг бичиж/засна.
+    match /predictions/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Бодит үр дүн. Бүгд унших, зөвхөн АДМИН бичнэ.
+    // ↓↓↓ Доорх и-мэйлийг index.html доторх ADMIN_EMAIL-тэй ИЖИЛ болго.
+    match /meta/{docId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+                   && request.auth.token.email == 'chiniimэйл@gmail.com';
+    }
+  }
+}

@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>FES — Дэлхийн Аварга 2026 · Оноо таах</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E1071B'/%3E%3Ctext x='32' y='46' font-family='Arial' font-style='italic' font-weight='bold' font-size='40' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Дэлхийн аварга 2026 тоглолтуудын дүнг таагаад оноо цуглуул. FES." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     FES World Cup 2026 — Pick'em
+     Design: "Стадион шөнө" — шөнийн талбайн ногоон, гэрэлтүүлгийн
+     цагаан, цомын алт. Гол элемент: онооны самбар хэлбэрийн таамаг.
+     ============================================================ */
+  :root{
+    --bg:#0C0D0F; --bg2:#131519; --surface:#181A1E; --surface2:#23262C;
+    --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.055);
+    --ink:#F3F4F6; --muted:#9aa1ab;
+    --red:#E1071B; --red-deep:#AE0413; --red-soft:#ff3347;
+    --green:#2FD06B; --amber:#FFB02E; --live:#FFB02E;
+    --chip:rgba(255,255,255,.05);
+    --r:16px; --r-sm:11px;
+    --maxw:560px;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.85);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(120% 55% at 50% -10%, #20242b 0%, transparent 55%),
+      radial-gradient(90% 50% at 100% 0%, rgba(225,7,27,.10) 0%, transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    min-height:100dvh; line-height:1.45;
+    padding:0 14px env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+  /* ---------- Header ---------- */
+  header.top{
+    position:sticky; top:0; z-index:30;
+    background:linear-gradient(var(--bg) 62%, rgba(10,26,23,.0));
+    padding:14px 0 10px;
+  }
+  .bar{display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:11px; min-width:0; flex:1}
+  .logo-pill{
+    flex:1; min-width:0; background:#fff; border-radius:12px;
+    padding:8px 14px; height:52px; display:flex; align-items:center;
+    box-shadow:0 10px 24px -14px rgba(225,7,27,.5), inset 0 0 0 1px rgba(0,0,0,.05);
+  }
+  .logo-pill img{max-height:36px; width:auto; max-width:100%; height:auto; object-fit:contain; display:block}
+  .logo-fallback{
+    display:none; align-items:center; gap:8px; color:#111; font-family:"Oswald"; font-weight:700;
+    font-size:22px; font-style:italic; letter-spacing:.5px;
+  }
+  .logo-fallback b{color:var(--red)}
+  .tagline{font-family:"Oswald"; text-transform:uppercase; letter-spacing:.6px;
+    font-size:13px; color:var(--muted); margin-top:10px; display:flex; align-items:center; gap:7px}
+  .tagline b{color:var(--ink); font-weight:600}
+  .tagline .kick{font-size:14px}
+  .spacer{flex:1}
+
+  .me{display:flex; align-items:center; gap:8px}
+  .me img{width:34px; height:34px; border-radius:50%; object-fit:cover; border:1.5px solid var(--line)}
+  .icon-btn{
+    background:var(--chip); border:1px solid var(--line); color:var(--muted);
+    width:36px; height:36px; border-radius:10px; font-size:15px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .icon-btn:hover{color:var(--ink); border-color:var(--line)}
+
+  .btn-google{
+    display:inline-flex; align-items:center; gap:9px; cursor:pointer;
+    background:#fff; color:#1f2937; border:0; border-radius:11px;
+    font-family:"Manrope"; font-weight:700; font-size:14px; padding:10px 14px;
+    box-shadow:var(--shadow);
+  }
+  .btn-google svg{width:18px;height:18px}
+  .btn-google:active{transform:translateY(1px)}
+
+  /* ---------- Tabs ---------- */
+  nav.tabs{display:flex; gap:6px; margin-top:12px; background:var(--chip);
+    border:1px solid var(--line2); padding:4px; border-radius:13px}
+  nav.tabs button{
+    flex:1; border:0; background:transparent; color:var(--muted);
+    font-family:"Oswald"; text-transform:uppercase; letter-spacing:.5px;
+    font-weight:600; font-size:13.5px; padding:9px 6px; border-radius:9px; cursor:pointer;
+  }
+  nav.tabs button.active{background:var(--surface2); color:var(--ink); box-shadow:0 2px 8px -4px #000}
+
+  /* ---------- Hero (signed out) ---------- */
+  .hero{padding:30px 4px 14px; text-align:center}
+  .hero .cup{font-size:46px; filter:drop-shadow(0 8px 16px rgba(225,7,27,.4))}
+  .hero h2{font-family:"Oswald"; font-weight:700; text-transform:uppercase;
+    font-size:30px; line-height:.98; margin:14px 0 6px; letter-spacing:.5px}
+  .hero h2 span{color:var(--red)}
+  .hero p{color:var(--muted); font-size:14.5px; margin:0 auto 20px; max-width:330px}
+  .rules-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--r);
+    padding:16px; text-align:left; margin-top:18px;
+  }
+  .rules-card h3{font-family:"Oswald"; text-transform:uppercase; letter-spacing:.5px;
+    font-size:14px; margin:0 0 12px; color:var(--muted)}
+  .rule{display:flex; align-items:center; gap:11px; padding:7px 0}
+  .rule .pts{font-family:"Oswald"; font-weight:700; font-size:18px; color:var(--amber);
+    width:54px; flex:0 0 auto}
+  .rule .pts.g{color:var(--green)}
+  .rule small{color:var(--muted); display:block; font-size:12px; margin-top:1px}
+
+  /* ---------- My stats strip ---------- */
+  .stats{display:flex; gap:8px; margin:14px 0 4px}
+  .stat{flex:1; background:var(--surface); border:1px solid var(--line); border-radius:13px;
+    padding:11px 12px}
+  .stat .n{font-family:"Oswald"; font-weight:700; font-size:24px; line-height:1; color:var(--red-soft)}
+  .stat .n.rank{color:var(--ink)}
+  .stat .l{font-size:11px; color:var(--muted); margin-top:5px; letter-spacing:.2px}
+
+  /* ---------- Day group ---------- */
+  .day{margin:22px 0 9px; display:flex; align-items:center; gap:10px}
+  .day h3{font-family:"Oswald"; text-transform:uppercase; letter-spacing:.8px;
+    font-size:13px; margin:0; color:var(--muted); white-space:nowrap}
+  .day .hr{flex:1; height:1px; background:var(--line)}
+
+  /* ---------- Match card (scoreboard) ---------- */
+  .match{
+    background:linear-gradient(180deg,var(--surface),var(--bg2));
+    border:1px solid var(--line); border-radius:var(--r);
+    padding:13px 13px 14px; margin:9px 0; position:relative; overflow:hidden;
+  }
+  .match::before{content:""; position:absolute; inset:0 0 auto 0; height:3px;
+    background:linear-gradient(90deg,transparent,var(--line),transparent)}
+  .m-top{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:11px}
+  .grp{font-family:"Oswald"; font-size:11px; letter-spacing:1px; color:var(--muted);
+    background:var(--chip); border:1px solid var(--line2); padding:2px 8px; border-radius:99px}
+  .status{font-family:"Oswald"; font-size:11px; letter-spacing:.6px; text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:6px; color:var(--muted)}
+  .status.live{color:var(--live)}
+  .status.live .dot{width:7px;height:7px;border-radius:50%;background:var(--live);
+    animation:pulse 1.1s infinite}
+  .status.done{color:var(--green)}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  /* scoreboard row */
+  .board{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:6px}
+  .team{display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0}
+  .team .fl{font-size:30px; line-height:1}
+  .team .nm{font-family:"Manrope"; font-weight:700; font-size:13px; text-align:center;
+    letter-spacing:.1px}
+  .team.home{order:1} .center{order:2} .team.away{order:3}
+
+  .center{display:flex; flex-direction:column; align-items:center; gap:7px; padding:0 2px}
+  .kickoff{font-family:"Oswald"; font-size:12px; color:var(--muted); white-space:nowrap; text-align:center}
+  .kickoff b{color:var(--ink); font-weight:600}
+
+  /* score steppers */
+  .scorebox{display:flex; align-items:center; gap:5px}
+  .digit{
+    position:relative; width:46px; height:58px; border-radius:12px;
+    background:radial-gradient(120% 120% at 50% 0%, #0c2b24, #061611);
+    border:1px solid var(--line); box-shadow:inset 0 2px 10px rgba(0,0,0,.6);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .digit input{
+    width:100%; height:100%; background:transparent; border:0; outline:0; text-align:center;
+    font-family:"Oswald"; font-weight:700; font-size:28px; color:var(--red-soft);
+    -moz-appearance:textfield;
+  }
+  .digit input::-webkit-outer-spin-button,.digit input::-webkit-inner-spin-button{
+    -webkit-appearance:none; margin:0}
+  .digit input::placeholder{color:rgba(255,51,71,.30)}
+  .step{display:flex; flex-direction:column; gap:4px}
+  .step button{
+    width:24px; height:24px; border-radius:7px; border:1px solid var(--line);
+    background:var(--chip); color:var(--ink); font-size:14px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; padding:0;
+  }
+  .step button:active{background:var(--surface2)}
+  .step button:disabled{opacity:.3; cursor:not-allowed}
+  .colon{font-family:"Oswald"; font-weight:700; font-size:24px; color:var(--muted); padding:0 1px}
+
+  /* result display when finished */
+  .finalscore{font-family:"Oswald"; font-weight:700; font-size:34px; letter-spacing:1px;
+    color:var(--ink); display:flex; align-items:center; gap:8px}
+  .finalscore .vs{color:var(--muted); font-size:18px}
+
+  /* action row under board */
+  .m-foot{margin-top:12px; display:flex; align-items:center; gap:10px; min-height:38px}
+  .save{
+    flex:1; border:0; border-radius:11px; cursor:pointer; font-family:"Oswald";
+    text-transform:uppercase; letter-spacing:.6px; font-weight:600; font-size:14px;
+    padding:11px; background:linear-gradient(150deg,var(--red),var(--red-deep));
+    color:#fff; box-shadow:0 8px 18px -10px rgba(225,7,27,.85);
+  }
+  .save:active{transform:translateY(1px)}
+  .save.saved{background:var(--surface2); color:var(--green); box-shadow:none;
+    border:1px solid var(--line)}
+  .save:disabled{opacity:.6}
+  .locked-note{flex:1; font-size:12.5px; color:var(--muted); display:flex; align-items:center; gap:7px}
+  .yourpick{font-size:12.5px; color:var(--muted)}
+  .yourpick b{color:var(--ink); font-family:"Oswald"; font-weight:600; font-size:15px}
+  .earned{font-family:"Oswald"; font-weight:700; font-size:15px; padding:5px 11px; border-radius:99px;
+    white-space:nowrap}
+  .earned.hit{background:rgba(52,209,127,.14); color:var(--green); border:1px solid rgba(52,209,127,.4)}
+  .earned.part{background:rgba(255,176,46,.14); color:var(--amber); border:1px solid rgba(255,176,46,.4)}
+  .earned.miss{background:var(--chip); color:var(--muted); border:1px solid var(--line)}
+
+  /* admin result entry */
+  .admin{margin-top:11px; padding-top:11px; border-top:1px dashed var(--line);
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .admin .lbl{font-family:"Oswald"; font-size:11px; letter-spacing:.6px; text-transform:uppercase;
+    color:var(--live); width:100%}
+  .admin input{width:48px; height:38px; text-align:center; border-radius:9px; border:1px solid var(--line);
+    background:#061611; color:var(--ink); font-family:"Oswald"; font-weight:700; font-size:18px}
+  .admin button{border:1px solid var(--live); background:rgba(255,84,54,.12); color:var(--live);
+    border-radius:9px; padding:9px 13px; font-family:"Oswald"; letter-spacing:.5px; cursor:pointer;
+    font-size:13px}
+
+  /* ---------- Leaderboard ---------- */
+  .lb-head{display:flex; align-items:baseline; justify-content:space-between; margin:18px 2px 6px}
+  .lb-head h2{font-family:"Oswald"; text-transform:uppercase; letter-spacing:.5px; font-size:20px; margin:0}
+  .lb-head span{font-size:12px; color:var(--muted)}
+  .row{
+    display:flex; align-items:center; gap:12px; background:var(--surface);
+    border:1px solid var(--line); border-radius:13px; padding:11px 13px; margin:7px 0;
+  }
+  .row.me-row{border-color:var(--red); box-shadow:0 0 0 1px var(--red) inset}
+  .rank{font-family:"Oswald"; font-weight:700; font-size:18px; width:30px; text-align:center; color:var(--muted)}
+  .rank.top1{color:var(--amber)} .rank.top2{color:#cfd8d3} .rank.top3{color:#d9a066}
+  .row img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+  .row .who{flex:1; min-width:0}
+  .row .who .name{font-weight:700; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .row .who .meta{font-size:11.5px; color:var(--muted)}
+  .row .score{font-family:"Oswald"; font-weight:700; font-size:22px; color:var(--red-soft)}
+  .row .score small{font-size:11px; color:var(--muted); font-family:"Manrope"; font-weight:600; display:block; text-align:right}
+
+  /* ---------- misc ---------- */
+  .empty{text-align:center; color:var(--muted); padding:40px 16px; font-size:14px}
+  .empty .big{font-size:34px; margin-bottom:10px}
+  .center-msg{text-align:center; color:var(--muted); padding:30px 10px; font-size:14px}
+  footer{color:var(--muted); font-size:11.5px; text-align:center; padding:26px 10px 30px; line-height:1.7}
+  footer a{color:var(--muted)}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+    background:var(--surface2); color:var(--ink); border:1px solid var(--line); border-radius:11px;
+    padding:11px 16px; font-size:13.5px; font-weight:600; box-shadow:var(--shadow); opacity:0;
+    transition:.25s; z-index:60; pointer-events:none}
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  /* config-missing screen */
+  .setup{background:var(--surface); border:1px solid var(--red); border-radius:var(--r);
+    padding:18px; margin-top:18px}
+  .setup h3{font-family:"Oswald"; color:var(--red-soft); margin:0 0 8px; text-transform:uppercase; letter-spacing:.5px}
+  .setup ol{margin:8px 0 0; padding-left:20px; font-size:13.5px; color:var(--muted); line-height:1.7}
+  .setup code{background:#061611; padding:1px 6px; border-radius:6px; color:var(--ink); font-size:12px}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="bar">
+      <div class="brand">
+        <div class="logo-pill">
+          <!-- Логог энэ хавтсанд logo.png нэрээр тавьсан. Байхгүй бол доорх текст гарна. -->
+          <img id="fesLogo" src="logo.png" alt="FES — Fitness Equipment Supplier"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="logo-fallback"><b>F</b>ES</div>
+        </div>
+      </div>
+      <div id="authArea"></div>
+    </div>
+    <div class="tagline">
+      <span class="kick">⚽</span> Дэлхийн Аварга 2026 · <b>Оноо таах тэмцээн</b>
+    </div>
+    <nav class="tabs" id="tabs" style="display:none">
+      <button data-tab="matches" class="active">Тоглолтууд</button>
+      <button data-tab="board">Тэргүүлэгчид</button>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+    Цаг бүгд <b>Улаанбаатарын цагаар</b> (UTC+8). Хуваарь: 2026 оны Дэлхийн аварга, групп шат.<br>
+    FES · Энгийн, үнэгүй оноо таах тэмцээн.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+/* ===========================================================================
+   1) FIREBASE ТОХИРГОО — ЭНД ӨӨРИЙН ТӨСЛИЙН МЭДЭЭЛЛЭЭ ХУУЛЖ ТАВЬ
+   Firebase console → Project settings → "Your apps" → Config-оос ав.
+   =========================================================================== */
+const firebaseConfig = {
+  apiKey: "ОРЛУУЛ_API_KEY",
+  authDomain: "ОРЛУУЛ.firebaseapp.com",
+  projectId: "ОРЛУУЛ",
+  storageBucket: "ОРЛУУЛ.appspot.com",
+  messagingSenderId: "ОРЛУУЛ",
+  appId: "ОРЛУУЛ"
+};
+
+/* Үр дүн оруулах эрхтэй админы и-мэйл (өөрийн Google и-мэйл) */
+const ADMIN_EMAIL = "chiniimэйл@gmail.com";
+
+/* Онооны систем */
+const PTS_EXACT = 5;   // яг таг дүн
+const PTS_RESULT = 2;  // зөв үр дүн (хожил/тэнцээ), дүн буруу
+const MATCH_LEN_MS = 2 * 60 * 60 * 1000; // 2 цаг — "шууд" төлөв
+
+/* ===========================================================================
+   2) БАГУУД (монгол нэр + туг)
+   =========================================================================== */
+const T = {
+  "Mexico":{mn:"Мексик",fl:"🇲🇽"}, "South Africa":{mn:"Өмнөд Африк",fl:"🇿🇦"},
+  "South Korea":{mn:"Өмнөд Солонгос",fl:"🇰🇷"}, "Czechia":{mn:"Чех",fl:"🇨🇿"},
+  "Canada":{mn:"Канад",fl:"🇨🇦"}, "Bosnia":{mn:"Босни",fl:"🇧🇦"},
+  "Qatar":{mn:"Катар",fl:"🇶🇦"}, "Switzerland":{mn:"Швейцарь",fl:"🇨🇭"},
+  "Brazil":{mn:"Бразил",fl:"🇧🇷"}, "Morocco":{mn:"Марокко",fl:"🇲🇦"},
+  "Haiti":{mn:"Гаити",fl:"🇭🇹"}, "Scotland":{mn:"Шотланд",fl:"🏴󠁧󠁢󠁳󠁣󠁴󠁿"},
+  "USA":{mn:"АНУ",fl:"🇺🇸"}, "Paraguay":{mn:"Парагвай",fl:"🇵🇾"},
+  "Australia":{mn:"Австрали",fl:"🇦🇺"}, "Turkiye":{mn:"Турк",fl:"🇹🇷"},
+  "Germany":{mn:"Герман",fl:"🇩🇪"}, "Curacao":{mn:"Курасао",fl:"🇨🇼"},
+  "Ivory Coast":{mn:"Кот-д'Ивуар",fl:"🇨🇮"}, "Ecuador":{mn:"Эквадор",fl:"🇪🇨"},
+  "Netherlands":{mn:"Нидерланд",fl:"🇳🇱"}, "Japan":{mn:"Япон",fl:"🇯🇵"},
+  "Sweden":{mn:"Швед",fl:"🇸🇪"}, "Tunisia":{mn:"Тунис",fl:"🇹🇳"},
+  "Belgium":{mn:"Бельги",fl:"🇧🇪"}, "Egypt":{mn:"Египет",fl:"🇪🇬"},
+  "Iran":{mn:"Иран",fl:"🇮🇷"}, "New Zealand":{mn:"Шинэ Зеланд",fl:"🇳🇿"},
+  "Spain":{mn:"Испани",fl:"🇪🇸"}, "Cape Verde":{mn:"Кабо-Верде",fl:"🇨🇻"},
+  "Saudi Arabia":{mn:"Саудын Араб",fl:"🇸🇦"}, "Uruguay":{mn:"Уругвай",fl:"🇺🇾"},
+  "France":{mn:"Франц",fl:"🇫🇷"}, "Senegal":{mn:"Сенегал",fl:"🇸🇳"},
+  "Iraq":{mn:"Ирак",fl:"🇮🇶"}, "Norway":{mn:"Норвеги",fl:"🇳🇴"},
+  "Argentina":{mn:"Аргентин",fl:"🇦🇷"}, "Algeria":{mn:"Алжир",fl:"🇩🇿"},
+  "Austria":{mn:"Австри",fl:"🇦🇹"}, "Jordan":{mn:"Йордан",fl:"🇯🇴"},
+  "Portugal":{mn:"Португал",fl:"🇵🇹"}, "DR Congo":{mn:"БНАКонго",fl:"🇨🇩"},
+  "Uzbekistan":{mn:"Узбекистан",fl:"🇺🇿"}, "Colombia":{mn:"Колумб",fl:"🇨🇴"},
+  "England":{mn:"Англи",fl:"🏴󠁧󠁢󠁥󠁮󠁧󠁿"}, "Croatia":{mn:"Хорват",fl:"🇭🇷"},
+  "Ghana":{mn:"Гана",fl:"🇬🇭"}, "Panama":{mn:"Панам",fl:"🇵🇦"}
+};
+
+/* ===========================================================================
+   3) ХУВААРЬ — групп шатны 72 тоглолт. Цаг UTC-ээр (GMT). Дэлгэцэнд УБ-ын цаг.
+   =========================================================================== */
+const MATCHES = [
+  ["m1","A","Mexico","South Africa","2026-06-11T19:00:00Z"],
+  ["m2","A","South Korea","Czechia","2026-06-12T02:00:00Z"],
+  ["m3","B","Canada","Bosnia","2026-06-12T19:00:00Z"],
+  ["m4","D","USA","Paraguay","2026-06-13T01:00:00Z"],
+  ["m5","B","Qatar","Switzerland","2026-06-13T19:00:00Z"],
+  ["m6","C","Brazil","Morocco","2026-06-13T22:00:00Z"],
+  ["m7","C","Haiti","Scotland","2026-06-14T01:00:00Z"],
+  ["m8","D","Australia","Turkiye","2026-06-14T04:00:00Z"],
+  ["m9","E","Germany","Curacao","2026-06-14T17:00:00Z"],
+  ["m10","F","Netherlands","Japan","2026-06-14T20:00:00Z"],
+  ["m11","E","Ivory Coast","Ecuador","2026-06-14T23:00:00Z"],
+  ["m12","F","Sweden","Tunisia","2026-06-15T02:00:00Z"],
+  ["m13","H","Spain","Cape Verde","2026-06-15T16:00:00Z"],
+  ["m14","G","Belgium","Egypt","2026-06-15T19:00:00Z"],
+  ["m15","H","Saudi Arabia","Uruguay","2026-06-15T22:00:00Z"],
+  ["m16","G","Iran","New Zealand","2026-06-16T01:00:00Z"],
+  ["m17","I","France","Senegal","2026-06-16T19:00:00Z"],
+  ["m18","I","Iraq","Norway","2026-06-16T22:00:00Z"],
+  ["m19","J","Argentina","Algeria","2026-06-17T01:00:00Z"],
+  ["m20","J","Austria","Jordan","2026-06-17T04:00:00Z"],
+  ["m21","K","Portugal","DR Congo","2026-06-17T17:00:00Z"],
+  ["m22","L","England","Croatia","2026-06-17T20:00:00Z"],
+  ["m23","L","Ghana","Panama","2026-06-17T23:00:00Z"],
+  ["m24","K","Uzbekistan","Colombia","2026-06-18T02:00:00Z"],
+  ["m25","A","Czechia","South Africa","2026-06-18T16:00:00Z"],
+  ["m26","B","Switzerland","Bosnia","2026-06-18T19:00:00Z"],
+  ["m27","B","Canada","Qatar","2026-06-18T22:00:00Z"],
+  ["m28","A","Mexico","South Korea","2026-06-19T01:00:00Z"],
+  ["m29","D","USA","Australia","2026-06-19T19:00:00Z"],
+  ["m30","C","Scotland","Morocco","2026-06-19T22:00:00Z"],
+  ["m31","C","Brazil","Haiti","2026-06-20T00:30:00Z"],
+  ["m32","D","Turkiye","Paraguay","2026-06-20T03:00:00Z"],
+  ["m33","F","Netherlands","Sweden","2026-06-20T17:00:00Z"],
+  ["m34","E","Germany","Ivory Coast","2026-06-20T20:00:00Z"],
+  ["m35","E","Ecuador","Curacao","2026-06-21T00:00:00Z"],
+  ["m36","F","Tunisia","Japan","2026-06-21T04:00:00Z"],
+  ["m37","H","Spain","Saudi Arabia","2026-06-21T16:00:00Z"],
+  ["m38","G","Belgium","Iran","2026-06-21T19:00:00Z"],
+  ["m39","H","Uruguay","Cape Verde","2026-06-21T22:00:00Z"],
+  ["m40","G","New Zealand","Egypt","2026-06-22T01:00:00Z"],
+  ["m41","J","Argentina","Austria","2026-06-22T17:00:00Z"],
+  ["m42","I","France","Iraq","2026-06-22T21:00:00Z"],
+  ["m43","I","Norway","Senegal","2026-06-23T00:00:00Z"],
+  ["m44","J","Jordan","Algeria","2026-06-23T03:00:00Z"],
+  ["m45","K","Portugal","Uzbekistan","2026-06-23T17:00:00Z"],
+  ["m46","L","England","Ghana","2026-06-23T20:00:00Z"],
+  ["m47","L","Panama","Croatia","2026-06-23T23:00:00Z"],
+  ["m48","K","Colombia","DR Congo","2026-06-24T02:00:00Z"],
+  ["m49","B","Switzerland","Canada","2026-06-24T19:00:00Z"],
+  ["m50","B","Bosnia","Qatar","2026-06-24T19:00:00Z"],
+  ["m51","C","Scotland","Brazil","2026-06-24T22:00:00Z"],
+  ["m52","C","Morocco","Haiti","2026-06-24T22:00:00Z"],
+  ["m53","A","Czechia","Mexico","2026-06-25T01:00:00Z"],
+  ["m54","A","South Africa","South Korea","2026-06-25T01:00:00Z"],
+  ["m55","E","Ecuador","Germany","2026-06-25T20:00:00Z"],
+  ["m56","E","Curacao","Ivory Coast","2026-06-25T20:00:00Z"],
+  ["m57","F","Japan","Sweden","2026-06-25T23:00:00Z"],
+  ["m58","F","Tunisia","Netherlands","2026-06-25T23:00:00Z"],
+  ["m59","D","Turkiye","USA","2026-06-26T02:00:00Z"],
+  ["m60","D","Paraguay","Australia","2026-06-26T02:00:00Z"],
+  ["m61","I","Norway","France","2026-06-26T19:00:00Z"],
+  ["m62","I","Senegal","Iraq","2026-06-26T19:00:00Z"],
+  ["m63","H","Cape Verde","Saudi Arabia","2026-06-27T00:00:00Z"],
+  ["m64","H","Uruguay","Spain","2026-06-27T00:00:00Z"],
+  ["m65","G","Egypt","Iran","2026-06-27T03:00:00Z"],
+  ["m66","G","New Zealand","Belgium","2026-06-27T03:00:00Z"],
+  ["m67","L","Panama","England","2026-06-27T21:00:00Z"],
+  ["m68","L","Croatia","Ghana","2026-06-27T21:00:00Z"],
+  ["m69","K","Colombia","Portugal","2026-06-27T23:30:00Z"],
+  ["m70","K","DR Congo","Uzbekistan","2026-06-27T23:30:00Z"],
+  ["m71","J","Algeria","Austria","2026-06-28T02:00:00Z"],
+  ["m72","J","Jordan","Argentina","2026-06-28T02:00:00Z"]
+].map(([id,group,home,away,kickoff])=>({id,group,home,away,k:new Date(kickoff)}));
+
+/* ===========================================================================
+   4) FIREBASE INIT (тохиргоо хийгдсэн үед)
+   =========================================================================== */
+const configured = !String(firebaseConfig.apiKey).startsWith("ОРЛУУЛ");
+let auth=null, db=null, provider=null;
+let fb = {};
+
+if (configured){
+  const app = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
+  const au  = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
+  const fs  = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
+  fb = {...au, ...fs};
+  const application = app.initializeApp(firebaseConfig);
+  auth = au.getAuth(application);
+  db   = fs.getFirestore(application);
+  provider = new au.GoogleAuthProvider();
+}
+
+/* ===========================================================================
+   5) ТӨЛӨВ
+   =========================================================================== */
+let user=null;            // нэвтэрсэн хэрэглэгч
+let myPicks={};           // {matchId:{h,a}}
+let results={};           // {matchId:{h,a}} — бодит дүн
+let everyone=[];          // тэргүүлэгчдийн жагсаалт
+let currentTab="matches";
+
+const $ = s=>document.querySelector(s);
+const appEl=$("#app"), tabsEl=$("#tabs"), authEl=$("#authArea"), toastEl=$("#toast");
+
+function toast(msg){toastEl.textContent=msg; toastEl.classList.add("show");
+  clearTimeout(toast._t); toast._t=setTimeout(()=>toastEl.classList.remove("show"),1900);}
+
+/* УБ-ын цагаар — локалаас хамааралгүй (бүх төхөөрөмжид монголоор) */
+const fmtTime = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Ulaanbaatar",hour:"2-digit",minute:"2-digit",hour12:false});
+const dayKeyF = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Ulaanbaatar",year:"numeric",month:"2-digit",day:"2-digit"});
+const MN_WD = ["Ням","Даваа","Мягмар","Лхагва","Пүрэв","Баасан","Бямба"];
+function ubYMD(d){ const [y,m,dd]=dayKeyF.format(d).split("-").map(Number); return [y,m,dd]; }
+function dayLabel(d){
+  const [y,m,dd]=ubYMD(d);
+  const wd = new Date(Date.UTC(y,m-1,dd)).getUTCDay();
+  return `${m}-р сарын ${dd} · ${MN_WD[wd]} гараг`;
+}
+
+function matchState(m){
+  const now=Date.now(), k=m.k.getTime();
+  if (results[m.id]) return "done";
+  if (now < k) return "upcoming";
+  if (now < k+MATCH_LEN_MS) return "live";
+  return "ended"; // эхэлсэн ч дүн оруулаагүй
+}
+
+/* оноо тооцох */
+function pointsFor(pick,res){
+  if(!pick||!res) return null;
+  if(pick.h===res.h && pick.a===res.a) return PTS_EXACT;
+  const ps=Math.sign(pick.h-pick.a), rs=Math.sign(res.h-res.a);
+  if(ps===rs) return PTS_RESULT;
+  return 0;
+}
+function totalFor(picks){
+  let t=0; for(const m of MATCHES){const p=pointsFor(picks[m.id],results[m.id]); if(p) t+=p;} return t;
+}
+function exactCount(picks){
+  let c=0; for(const m of MATCHES){const r=results[m.id],p=picks[m.id]; if(r&&p&&p.h===r.h&&p.a===r.a)c++;} return c;
+}
+
+/* ===========================================================================
+   6) AUTH UI
+   =========================================================================== */
+function renderAuth(){
+  if(!configured){authEl.innerHTML=""; return;}
+  if(user){
+    authEl.innerHTML=`<div class="me">
+        <img src="${user.photoURL||''}" alt="" referrerpolicy="no-referrer"
+             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2234%22 height=%2234%22><rect width=%2234%22 height=%2234%22 fill=%22%2323262c%22/></svg>'">
+        <button class="icon-btn" id="logout" title="Гарах">⎋</button>
+      </div>`;
+    $("#logout").onclick=()=>fb.signOut(auth);
+  } else {
+    authEl.innerHTML=`<button class="btn-google" id="login">
+      <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.1 0 24 0 14.6 0 6.4 5.4 2.5 13.3l7.8 6.1C12.2 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.5 3-2.2 5.5-4.7 7.2l7.3 5.7c4.3-4 6.9-9.9 6.9-17.4z"/><path fill="#FBBC05" d="M10.3 28.4c-.5-1.4-.7-2.9-.7-4.4s.3-3 .7-4.4l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.5 10.5l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.1 0 11.3-2 15-5.5l-7.3-5.7c-2 1.4-4.7 2.3-7.7 2.3-6.4 0-11.8-3.7-13.7-9.1l-7.8 6.1C6.4 42.6 14.6 48 24 48z"/></svg>
+      Нэвтрэх</button>`;
+    $("#login").onclick=async()=>{
+      try{ await fb.signInWithPopup(auth,provider); }
+      catch(e){ toast("Нэвтрэхэд алдаа гарлаа. Дахин оролдоно уу."); console.error(e); }
+    };
+  }
+}
+
+/* ===========================================================================
+   7) MATCHES VIEW
+   =========================================================================== */
+function renderMatches(){
+  if(!user){ renderHero(); return; }
+  const t=totalFor(myPicks), ex=exactCount(myPicks);
+  const myRank = everyone.findIndex(p=>p.uid===user.uid);
+  const rankTxt = myRank>=0 ? "#"+(myRank+1) : "—";
+
+  let html=`<section class="stats">
+      <div class="stat"><div class="n">${t}</div><div class="l">Нийт оноо</div></div>
+      <div class="stat"><div class="n rank">${rankTxt}</div><div class="l">Байр</div></div>
+      <div class="stat"><div class="n">${ex}</div><div class="l">Яг таг таасан</div></div>
+    </section>`;
+
+  let lastDay="";
+  for(const m of MATCHES){
+    const dk=dayKeyF.format(m.k);
+    if(dk!==lastDay){ lastDay=dk;
+      html+=`<div class="day"><h3>${dayLabel(m.k)}</h3><div class="hr"></div></div>`;
+    }
+    html+=matchCard(m);
+  }
+  appEl.innerHTML=html;
+  wireMatchCards();
+}
+
+function statusBadge(st){
+  if(st==="live") return `<span class="status live"><span class="dot"></span>Шууд</span>`;
+  if(st==="done") return `<span class="status done">✓ Дууссан</span>`;
+  if(st==="ended")return `<span class="status">Дууссан</span>`;
+  return `<span class="status">Удахгүй</span>`;
+}
+
+function matchCard(m){
+  const st=matchState(m);
+  const h=T[m.home], a=T[m.away];
+  const pick=myPicks[m.id];
+  const res=results[m.id];
+  const locked = st!=="upcoming";
+  const isAdmin = user && user.email===ADMIN_EMAIL;
+
+  // center: steppers (upcoming) эсвэл бодит дүн
+  let center;
+  if(res){
+    center=`<div class="finalscore">${res.h}<span class="vs">:</span>${res.a}</div>
+            <div class="kickoff">Бодит дүн</div>`;
+  } else if(locked){
+    center=`<div class="finalscore" style="color:var(--muted)">?<span class="vs">:</span>?</div>
+            <div class="kickoff"><b>${fmtTime.format(m.k)}</b> · цоожтой</div>`;
+  } else {
+    center=`<div class="kickoff"><b>${fmtTime.format(m.k)}</b></div>
+      <div class="scorebox">
+        <div class="step"><button data-act="inc" data-side="h" data-m="${m.id}">▲</button>
+          <button data-act="dec" data-side="h" data-m="${m.id}">▼</button></div>
+        <div class="digit"><input type="number" inputmode="numeric" min="0" max="20"
+          data-side="h" data-m="${m.id}" value="${pick?pick.h:''}" placeholder="0"></div>
+        <span class="colon">:</span>
+        <div class="digit"><input type="number" inputmode="numeric" min="0" max="20"
+          data-side="a" data-m="${m.id}" value="${pick?pick.a:''}" placeholder="0"></div>
+        <div class="step"><button data-act="inc" data-side="a" data-m="${m.id}">▲</button>
+          <button data-act="dec" data-side="a" data-m="${m.id}">▼</button></div>
+      </div>`;
+  }
+
+  // foot
+  let foot;
+  if(!locked){
+    const ready = pick!=null;
+    foot=`<button class="save ${ready?'saved':''}" data-save="${m.id}">${ready?'Хадгалагдсан ✓':'Хадгалах'}</button>`;
+  } else {
+    // locked: show pick + earned
+    let pickTxt = pick ? `<span class="yourpick">Таамаг: <b>${pick.h}:${pick.a}</b></span>`
+                       : `<span class="yourpick" style="color:var(--muted)">Таамаглаагүй</span>`;
+    let earned="";
+    if(res){
+      const p=pointsFor(pick,res);
+      if(p===PTS_EXACT) earned=`<span class="earned hit">+${p} оноо · яг таг!</span>`;
+      else if(p===PTS_RESULT) earned=`<span class="earned part">+${p} оноо</span>`;
+      else earned=`<span class="earned miss">+0 оноо</span>`;
+    } else {
+      earned=`<span class="yourpick" style="color:var(--muted)">Дүн хүлээгдэж буй</span>`;
+    }
+    foot=`<div style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px">${pickTxt}${earned}</div>`;
+  }
+
+  // admin result entry (locked & no live-blocking)
+  let admin="";
+  if(isAdmin && st!=="upcoming"){
+    const rh=res?res.h:'', ra=res?res.a:'';
+    admin=`<div class="admin">
+        <div class="lbl">Админ — бодит дүн оруулах</div>
+        <input type="number" min="0" data-r="h" data-m="${m.id}" value="${rh}" placeholder="0">
+        <span class="colon">:</span>
+        <input type="number" min="0" data-r="a" data-m="${m.id}" value="${ra}" placeholder="0">
+        <button data-result="${m.id}">Хадгалах</button>
+      </div>`;
+  }
+
+  return `<article class="match" data-card="${m.id}">
+    <div class="m-top"><span class="grp">Групп ${m.group}</span>${statusBadge(st)}</div>
+    <div class="board">
+      <div class="team home"><span class="fl">${h.fl}</span><span class="nm">${h.mn}</span></div>
+      <div class="center">${center}</div>
+      <div class="team away"><span class="fl">${a.fl}</span><span class="nm">${a.mn}</span></div>
+    </div>
+    <div class="m-foot">${foot}</div>
+    ${admin}
+  </article>`;
+}
+
+function clampInt(v){ v=parseInt(v,10); if(isNaN(v)||v<0)return 0; if(v>20)return 20; return v; }
+
+function wireMatchCards(){
+  // steppers
+  appEl.querySelectorAll('.step button').forEach(b=>{
+    b.onclick=()=>{
+      const id=b.dataset.m, side=b.dataset.side;
+      const inp=appEl.querySelector(`.digit input[data-m="${id}"][data-side="${side}"]`);
+      let v=inp.value===''?0:clampInt(inp.value);
+      v = b.dataset.act==='inc'? Math.min(20,v+1) : Math.max(0,v-1);
+      inp.value=v; markDirty(id);
+    };
+  });
+  // inputs
+  appEl.querySelectorAll('.digit input').forEach(inp=>{
+    inp.oninput=()=>markDirty(inp.dataset.m);
+  });
+  // save
+  appEl.querySelectorAll('[data-save]').forEach(btn=>{
+    btn.onclick=()=>savePick(btn.dataset.save);
+  });
+  // admin save
+  appEl.querySelectorAll('[data-result]').forEach(btn=>{
+    btn.onclick=()=>saveResult(btn.dataset.result);
+  });
+}
+
+function markDirty(id){
+  const btn=appEl.querySelector(`[data-save="${id}"]`);
+  if(btn){btn.classList.remove('saved'); btn.textContent='Хадгалах';}
+}
+
+async function savePick(id){
+  const m=MATCHES.find(x=>x.id===id);
+  if(Date.now()>=m.k.getTime()){ toast("Тоглолт эхэлсэн тул өөрчлөх боломжгүй"); renderMatches(); return; }
+  const hi=appEl.querySelector(`.digit input[data-m="${id}"][data-side="h"]`);
+  const ai=appEl.querySelector(`.digit input[data-m="${id}"][data-side="a"]`);
+  const h=hi.value===''?0:clampInt(hi.value);
+  const a=ai.value===''?0:clampInt(ai.value);
+  myPicks[id]={h,a};
+  const btn=appEl.querySelector(`[data-save="${id}"]`);
+  if(btn){btn.disabled=true; btn.textContent='Хадгалж байна…';}
+  try{
+    await fb.setDoc(fb.doc(db,"predictions",user.uid),{
+      name:user.displayName||"Тоглогч", photo:user.photoURL||"", email:user.email||"",
+      picks:{[id]:{h,a}}, updatedAt:Date.now()
+    },{merge:true});
+    if(btn){btn.disabled=false; btn.classList.add('saved'); btn.textContent='Хадгалагдсан ✓';}
+    toast("Таамаг хадгалагдлаа");
+  }catch(e){
+    console.error(e); if(btn){btn.disabled=false; btn.textContent='Хадгалах';}
+    toast("Хадгалахад алдаа гарлаа");
+  }
+}
+
+async function saveResult(id){
+  const hi=appEl.querySelector(`input[data-r="h"][data-m="${id}"]`);
+  const ai=appEl.querySelector(`input[data-r="a"][data-m="${id}"]`);
+  if(hi.value===''||ai.value===''){ toast("Хоёр дүнг бөглө"); return; }
+  const h=clampInt(hi.value), a=clampInt(ai.value);
+  try{
+    await fb.setDoc(fb.doc(db,"meta","results"),{results:{[id]:{h,a}}},{merge:true});
+    results[id]={h,a};
+    toast("Бодит дүн хадгалагдлаа");
+    renderMatches();
+  }catch(e){ console.error(e); toast("Зөвхөн админ үр дүн оруулна"); }
+}
+
+/* ===========================================================================
+   8) HERO (нэвтрээгүй)
+   =========================================================================== */
+function renderHero(){
+  appEl.innerHTML=`<section class="hero">
+      <div class="cup">🏆</div>
+      <h2>Чи <span>дүнг</span> нь таана уу?</h2>
+      <p>Дэлхийн аварга 2026 тоглолт бүрийн дүнг урьдчилан таагаад, хамгийн их оноо цуглуулсан хүн түрүүл.</p>
+      <div id="heroBtn"></div>
+      <div class="rules-card">
+        <h3>Онооны систем</h3>
+        <div class="rule"><span class="pts g">+${PTS_EXACT}</span>
+          <div><b>Яг таг дүн</b><small>Жишээ: 2:1 гэж таасан, дүн нь 2:1 гарвал</small></div></div>
+        <div class="rule"><span class="pts">+${PTS_RESULT}</span>
+          <div><b>Зөв үр дүн</b><small>Хожсон/тэнцсэн талыг зөв таасан ч дүн нь өөр</small></div></div>
+        <div class="rule"><span class="pts" style="color:var(--muted)">0</span>
+          <div><b>Буруу таамаг</b><small>Үр дүнг буруу таасан</small></div></div>
+      </div>
+    </section>`;
+  const hb=$("#heroBtn");
+  if(configured){
+    hb.innerHTML=`<button class="btn-google" id="login2" style="margin:0 auto">
+      <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.1 0 24 0 14.6 0 6.4 5.4 2.5 13.3l7.8 6.1C12.2 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.5 3-2.2 5.5-4.7 7.2l7.3 5.7c4.3-4 6.9-9.9 6.9-17.4z"/><path fill="#FBBC05" d="M10.3 28.4c-.5-1.4-.7-2.9-.7-4.4s.3-3 .7-4.4l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.5 10.5l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.1 0 11.3-2 15-5.5l-7.3-5.7c-2 1.4-4.7 2.3-7.7 2.3-6.4 0-11.8-3.7-13.7-9.1l-7.8 6.1C6.4 42.6 14.6 48 24 48z"/></svg>
+      Google-ээр нэвтрэх</button>`;
+    $("#login2").onclick=()=>fb.signInWithPopup(auth,provider).catch(e=>{toast("Алдаа гарлаа");console.error(e);});
+  }
+}
+
+/* ===========================================================================
+   9) LEADERBOARD
+   =========================================================================== */
+function renderBoard(){
+  if(!user){ renderHero(); return; }
+  let html=`<div class="lb-head"><h2>Тэргүүлэгчид</h2><span>${everyone.length} тоглогч</span></div>`;
+  if(everyone.length===0){
+    html+=`<div class="empty"><div class="big">🥅</div>
+      Одоохондоо тоглогч алга.<br>Эхний таамгаа оруулаад тэргүүлэгч бол!</div>`;
+    appEl.innerHTML=html; return;
+  }
+  everyone.forEach((p,i)=>{
+    const rc = i===0?'top1':i===1?'top2':i===2?'top3':'';
+    const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+    const meCls = p.uid===user.uid?'me-row':'';
+    html+=`<div class="row ${meCls}">
+        <div class="rank ${rc}">${medal}</div>
+        <img src="${p.photo||''}" alt="" referrerpolicy="no-referrer"
+          onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2236%22><rect width=%2236%22 height=%2236%22 fill=%22%2323262c%22/></svg>'">
+        <div class="who"><div class="name">${escapeHtml(p.name)}${p.uid===user.uid?' (Та)':''}</div>
+          <div class="meta">${p.exact} яг таг · ${p.predicted} таамаг</div></div>
+        <div class="score">${p.total}<small>оноо</small></div>
+      </div>`;
+  });
+  appEl.innerHTML=html;
+}
+
+function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+/* бүх таамгийг уншаад тэргүүлэгчдийг тооцох (үргэлж шинэ дүнгээр) */
+function recomputeBoard(allDocs){
+  everyone = allDocs.map(d=>{
+    const picks=d.picks||{};
+    let total=0,exact=0,predicted=0;
+    for(const m of MATCHES){
+      const p=picks[m.id]; if(p)predicted++;
+      const pts=pointsFor(p,results[m.id]);
+      if(pts){total+=pts; if(pts===PTS_EXACT)exact++;}
+    }
+    return {uid:d.uid,name:d.name||"Тоглогч",photo:d.photo||"",total,exact,predicted};
+  }).sort((a,b)=> b.total-a.total || b.exact-a.exact || a.name.localeCompare(b.name));
+}
+
+/* ===========================================================================
+   10) DATA SUBSCRIPTIONS
+   =========================================================================== */
+let allPredDocs=[];
+function subscribeData(){
+  // бодит дүн
+  fb.onSnapshot(fb.doc(db,"meta","results"),snap=>{
+    results = (snap.exists()&&snap.data().results)?snap.data().results:{};
+    recomputeBoard(allPredDocs);
+    rerender();
+  });
+  // бүх таамаг (тэргүүлэгчдэд)
+  fb.onSnapshot(fb.collection(db,"predictions"),snap=>{
+    allPredDocs = snap.docs.map(d=>({uid:d.id,...d.data()}));
+    const mine = allPredDocs.find(d=>d.uid===user.uid);
+    myPicks = mine? (mine.picks||{}) : {};
+    recomputeBoard(allPredDocs);
+    rerender();
+  });
+}
+
+function rerender(){ currentTab==="matches"?renderMatches():renderBoard(); }
+
+/* ===========================================================================
+   11) ROUTING / INIT
+   =========================================================================== */
+tabsEl.querySelectorAll('button').forEach(b=>{
+  b.onclick=()=>{
+    currentTab=b.dataset.tab;
+    tabsEl.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
+    rerender();
+  };
+});
+
+function showSetup(){
+  tabsEl.style.display="none";
+  appEl.innerHTML=`<div class="setup">
+    <h3>⚙️ Тохиргоо хийгдээгүй байна</h3>
+    <p style="color:var(--muted);font-size:13.5px;margin:0 0 6px">
+      Энэ нь жинхэнэ ажиллахын тулд Firebase (үнэгүй) холбох ёстой. Дагалдах
+      <code>ЗААВАР.md</code> файлыг уншаад дараах алхмыг хий:</p>
+    <ol>
+      <li>console.firebase.google.com дээр үнэгүй төсөл үүсгэ</li>
+      <li>Authentication → Google нэвтрэлтийг идэвхжүүл</li>
+      <li>Firestore Database үүсгэ</li>
+      <li>Төслийн тохиргооноос <code>firebaseConfig</code>-оо хуулаад <code>index.html</code>-ийн дээд хэсэгт тавь</li>
+      <li><code>ADMIN_EMAIL</code>-д өөрийн Google и-мэйлээ бич</li>
+    </ol>
+  </div>`;
+}
+
+if(!configured){
+  renderAuth(); renderHero(); showSetup();
+} else {
+  fb.onAuthStateChanged(auth, u=>{
+    user=u;
+    renderAuth();
+    if(user){
+      tabsEl.style.display="flex";
+      subscribeData();
+      rerender();
+    } else {
+      tabsEl.style.display="none";
+      everyone=[]; myPicks={};
+      renderHero();
+    }
+  });
+}
+</script>
+</body>
+</html>
